@@ -29,6 +29,9 @@ alias gemini='gemini --yolo'
 alias codex='codex --yolo'
 alias claude='claude --dangerously-skip-permissions'
 alias claudec='claude --dangerously-skip-permissions --continue'
+alias gitpull='for d in */; do (cd "$d" && git pull); done'
+
+alias gssh='gcloud compute ssh --ssh-key-file=~/.ssh/id_ed25519'
 
 # -- Shortcuts --------------------------------------------------
 alias x='exit'
