@@ -306,9 +306,22 @@ function tmux {
 }
 
 function opencode {
-  # cli.json only — opencode.json stays local (it can hold MCP/API secrets)
+  # cli.json is public; opencode.json is PRIVATE (gitignored, may hold MCP/API secrets)
   mkdir -p ~/.config/opencode
   ln -sf $db/config/opencode/cli.json ~/.config/opencode/cli.json
+  ln -sf $db/config/opencode/opencode.json ~/.config/opencode/opencode.json
+}
+
+function lmstudio {
+  # MCP servers for LM Studio (Cursor notation) — the private canonical file
+  mkdir -p ~/.lmstudio
+  ln -sf $db/mcp/mcp.json ~/.lmstudio/mcp.json
+}
+
+function ai {
+  # github.com/skilbjo/ai — node deps for the local MCP servers (time, fetch, supergateway)
+  if [ ! -d ~/dev/ai ]; then git clone git@github.com:skilbjo/ai.git ~/dev/ai; fi
+  (cd ~/dev/ai && npm install --no-audit --no-fund)
 }
 
 bash
@@ -317,5 +330,7 @@ vim
 lein
 tmux
 opencode
+lmstudio
+ai
 
 exit

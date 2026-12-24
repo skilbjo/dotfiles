@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# mcp-sync — push the canonical MCP config to oracle.
+#
+# Reads the PRIVATE ~/Documents/Dropbox/dotfiles/mcp/mcp.json (gitignored,
+# safe for keys/headers) and copies an oracle-adapted version to
+# oracle:/home/skilbjo/mcp.json for llama-server --mcp-servers-config:
+# Mac paths rewritten to oracle paths, and remote `url` servers bridged via
+# supergateway, because llama-server only speaks stdio MCP.
+#
+# LM Studio needs no sync — ~/.lmstudio/mcp.json is symlinked to the canonical file.
+# opencode needs no sync — it has built-in web search/fetch, and its own
+# mcp.servers (e.g. browse) live in dotfiles/config/opencode/opencode.json.
+#
+# Usage: mcp-sync [--restart]   # --restart also restarts oracle's llama services
+set -euo pipefail
+
+db="$HOME/Documents/Dropbox/dotfiles"
+canonical="$db/mcp/mcp.json"
+oracle_host="${ORACLE_HOST:-oracle}"
+mac_node="/opt/homebrew/bin/node"
+mac_ai="$HOME/dev/ai"
+ora_node="/usr/bin/node"
+ora_ai="/home/skilbjo/dev/ai"
+
+[ -f "$canonical" ] || { echo "missing $canonical" >&2; exit 1; }
+jq empty "$canonical" || { echo "$canonical: invalid JSON" >&2; exit 1; }
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+jq --arg macnode "$mac_node" --arg macai "$mac_ai" \
+   --arg oranode "$ora_node" --arg oraai "$ora_ai" '
+  def fix(p): p | sub($macai; $oraai) | sub($macnode; $oranode);
+  .mcpServers | to_entries | map(
+    .value as $v |
+    if $v.url then
+      {key: .key, value: {command: $oranode, args:
+        ([$oraai + "/node_modules/supergateway/dist/index.js", "--streamableHttp", $v.url, "--logLevel", "none"]
+        + (($v.headers // {}) | to_entries
+           | map(["--header", (.key + ": " + (.value | tostring))]) | add // []))}}
+    else
+      {key: .key, value: ({command: fix($v.command),
+        args: (($v.args // []) | map(fix(.))), env: $v.env}
+        | with_entries(select(.value != null)))}
+    end
+  ) | from_entries | {mcpServers: .}
+' "$canonical" > "$tmp"
+scp -q "$tmp" "$oracle_host:/home/skilbjo/mcp.json"
+echo "ok: oracle:/home/skilbjo/mcp.json updated"
+
+if [ "${1:-}" = "--restart" ]; then
+  ssh "$oracle_host" 'sudo systemctl restart llama-server-fast llama-server-turbo'
+  echo "ok: oracle llama services restarted (models reload, ~30s)"
+else
+  echo "note: apply on oracle with 'mcp-sync --restart'"
+fi

@@ -11,3 +11,5 @@ k8s/secrets/
 k8s/send-and-apply-secret
 aws/credentials
 git/gitconfig
+mcp/mcp.json
+config/opencode/opencode.json
