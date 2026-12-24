@@ -87,6 +87,10 @@ km["~F703"] = "\x1bf"      # Option+Right    -> ESC f     (forward-word)
 km["$F700"] = "\x1b[1;2A"  # Shift+Up        -> \033[1;2A (vim visual select)
 km["$F701"] = "\x1b[1;2B"  # Shift+Down      -> \033[1;2B (vim visual select)
 km["~007F"] = "\x1b\x7f"   # Option+Backspace-> ESC DEL   (backward-kill-word)
+km["$F702"] = "\x1b[1;2D"  # Shift+Left      -> \033[1;2D (vim visual select)
+km["$F703"] = "\x1b[1;2C"  # Shift+Right     -> \033[1;2C (vim visual select)
+km["~F700"] = "\x1b\x1b[A" # Option+Up       -> alt+up    (opencode previous tab)
+km["~F701"] = "\x1b\x1b[B" # Option+Down     -> alt+down  (opencode next tab)
 basic["keyMapBoundKeys"] = km
 with open(path, "wb") as f:
     plistlib.dump(p, f, fmt=plistlib.FMT_BINARY)   # binary plists allow control chars
