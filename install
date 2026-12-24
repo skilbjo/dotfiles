@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eoux pipefail
 
-db="~/Documents/Dropbox/dotfiles"
+db=~/Documents/Dropbox/dotfiles
 
 brew(){
   brew install \
@@ -267,46 +267,50 @@ root() {
 }
 
 function bash {
-  ln -s $db/bash/bashrc ~/.bashrc
-  ln -s $db/bash/profile ~/.profile
-  ln -s $db/bash/aliases ~/.aliases
+  ln -sf $db/bash/bashrc ~/.bashrc
+  ln -sf $db/bash/profile ~/.profile
+  ln -sf $db/bash/aliases ~/.aliases
 }
 
 function git {
-  ln -s $db/git/gitconfig ~/.gitconfig
-  ln -s $db/git/gitignore ~/.gitignore
+  ln -sf $db/git/gitconfig ~/.gitconfig
+  ln -sf $db/git/gitignore ~/.gitignore
 }
 
 function vim {
-  ln -s $db/vim/vimrc ~/.vimrc
-  mkdir ~/.vim
-  ln -s $db/vim/plugins.vim ~/.vim/plugins.vim
-  ln -s $db/vim/plugin_settings.vim ~/.vim/plugin_settings.vim
-  ln -s $db/vim/settings.vim ~/.vim/settings.vim
-  ln -s $db/vim/keybindings.vim ~/.vim/keybindings.vim
-  ln -s $db/vim/functions.vim ~/.vim/functions.vim
+  ln -sf $db/vim/vimrc ~/.vimrc
+  mkdir -p ~/.vim
+  ln -sf $db/vim/plugins.vim ~/.vim/plugins.vim
+  ln -sf $db/vim/plugin-settings.vim ~/.vim/plugin-settings.vim
+  ln -sf $db/vim/settings.vim ~/.vim/settings.vim
+  ln -sf $db/vim/keybindings.vim ~/.vim/keybindings.vim
+  ln -sf $db/vim/functions.vim ~/.vim/functions.vim
+  ln -sf $db/vim/coc-settings.json ~/.vim/coc-settings.json
 }
 
 function lein {
-  ln -s $db/lein ~/.lein
+  ln -sf $db/lein ~/.lein
 }
 
 function tmux {
-  ln -s $db/tmux/tmux.conf ~/.tmux.conf
-  ln -s $db/tmux/tmux.conf ~/.tmux-osx.conf
-  ln -s $db/tmux/osx.tmux ~/.tmux/osx.tmux
-  ln -s $db/tmux/keybindings.tmux keybindings.tmux
-  ln -s $db/tmux/settings.tmux settings.tmux
-  ln -s $db/tmux/theme.tmux theme.tmux
-  ln -s $db/tmux/plugins.tmux plugins.tmux
+  ln -sf $db/tmux/tmux.conf ~/.tmux.conf
+  mkdir -p ~/.tmux
+  ln -sf $db/tmux/keybindings.tmux ~/.tmux/keybindings.tmux
+  ln -sf $db/tmux/settings.tmux ~/.tmux/settings.tmux
+  ln -sf $db/tmux/theme.tmux ~/.tmux/theme.tmux
+  ln -sf $db/tmux/plugins.tmux ~/.tmux/plugins.tmux
+  ln -sf $db/tmux/osx.tmux ~/.tmux/osx.tmux
+  ln -sf $db/tmux/osx-arm.tmux ~/.tmux/osx-arm.tmux
+  ln -sf $db/tmux/linux.tmux ~/.tmux/linux.tmux
+  ln -sf $db/tmux/freebsd.tmux ~/.tmux/freebsd.tmux
 }
 
 function opencode {
+  # cli.json only — opencode.json stays local (it can hold MCP/API secrets)
   mkdir -p ~/.config/opencode
-  ln -s ~/Documents/Dropbox/dotfiles/config/opencode/cli.json ~/.config/opencode/cli.json
+  ln -sf $db/config/opencode/cli.json ~/.config/opencode/cli.json
 }
 
-remove_existing
 bash
 git
 vim

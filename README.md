@@ -56,6 +56,10 @@ tmux translates `†`/`∑` into alt+t/alt+w for OpenCode, bound in
 `config/opencode/cli.json`. (Both vim and tmux also have the meta-on forms
 bound, so the keys keep working if "Use Option as Meta key" is ever ticked.)
 
+`~/.config/opencode/opencode.json` (MCP servers, providers, keys) is
+deliberately **not** synced — it stays local per machine, so secrets can never
+leak into this public repo by accident.
+
 ⌥⇥ / ⌥⇧⇥, ⌥←/⌥→ word-jump, and ⇧↑/⇧↓ are handled by Terminal.app key
 mappings — once a profile has a user key map, Terminal uses it instead of its
 built-in option-key encodings, so the map must be complete. Injected once per

@@ -13,9 +13,7 @@ set -g status-fg colour231
 
 
 ## Command Line, enter with ; or :
-set -g message-bg colour67
-set -g message-fg colour255
-set -g message-attr bright
+set -g message-style 'bg=colour67,fg=colour255,bold'
 #set -g message-command-bg colour75              # tmux saying this not an option
 #set -g message-command-fg blue                  # tmux saying this not an option
 
