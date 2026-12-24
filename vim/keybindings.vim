@@ -150,10 +150,14 @@ vnoremap <C-x>        <C-C>:exit<CR>
 inoremap <C-x>        <C-o>:exit<CR>
 " }}}
 
-" Control+G shows filepath {{{
-noremap  <C-g>        :echo expand('%:p')<CR>
-vnoremap <C-g>        <Esc>:echo expand('%:p')<CR>
-inoremap <C-g>        <Esc>:echo expand('%:p')<CR>
+" Control+G shows filepath (use C-f because C-g is gemini) {{{
+" noremap  <C-g>        :echo expand('%:p')<CR>
+" vnoremap <C-g>        <Esc>:echo expand('%:p')<CR>
+" inoremap <C-g>        <Esc>:echo expand('%:p')<CR>
+" Control+F shows filepath {{{
+noremap  <C-f>        :echo expand('%:p')<CR>
+vnoremap <C-f>        <Esc>:echo expand('%:p')<CR>
+inoremap <C-f>        <Esc>:echo expand('%:p')<CR>
 " }}}
 
 " -- command-mode mappings ------------------------------------

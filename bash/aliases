@@ -27,9 +27,11 @@ alias coffee='caffeinate -u -t $((6 * 60 * 60))'
 alias ol='open http://localhost:3000'
 alias gemini='gemini --yolo'
 alias codex='codex --yolo'
-alias claude='claude --dangerously-skip-permissions'
-alias claudec='claude --dangerously-skip-permissions --continue'
+alias claude='claude --chrome --permission-mode bypassPermissions'
+alias opencode='opencode --auto'
+alias oc='opencode --auto'
 alias gitpull='for d in */; do (cd "$d" && git pull); done'
+alias chrome="vim /Users/skilbjo/Library/Application\ Support/Google/Chrome/Local\ State"
 
 alias gssh='gcloud compute ssh --ssh-key-file=~/.ssh/id_ed25519'
 

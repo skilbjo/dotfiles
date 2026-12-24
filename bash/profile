@@ -11,9 +11,9 @@ if [ -f ~/.bashrc ]; then
 fi
 
 # -- path, command prompt ---------------------------------------
-export PATH='/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin:~/bin:~/.cargo/bin'
+export PATH='/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin:~/bin'
 export PATH="/usr/local/opt/ruby/bin:$PATH" # ruby-only
-export PATH="/Users/skilbjo/.cargo/bin:$PATH" # rust-only
+export PATH="$HOME/.local/bin:$PATH"          # local bins (composio CLI entry point)
 
 # -- helpful functions ------------------------------------------
 source_if_exists() {
@@ -62,9 +62,9 @@ osx() {
   export EVENT_NOKQUEUE='1'                 # tmux kqueue error
   export WORKON_HOME="$HOME/.virtualenvs"
   export PROJECT_HOME="$HOME/dev"
-  export VIRTUALENVWRAPPER_PYTHON='/usr/local/bin/python3'
-  export VIRTUALENVWRAPPER_VIRTUALENV='/usr/local/bin/virtualenv'
-  export PYTHONIOENCODING='UTF-8'
+  # export VIRTUALENVWRAPPER_PYTHON='/usr/local/bin/python3'
+  # export VIRTUALENVWRAPPER_VIRTUALENV='/usr/local/bin/virtualenv'
+  # export PYTHONIOENCODING='UTF-8'
   export NVM_DIR="$HOME/.nvm"
   export DOTNET_CLI_TELEMETRY_OPTOUT=true
   export GPG_TTY="$(tty)"       # https://stackoverflow.com/questions/39494631/gpg-failed-to-sign-the-data-fatal-failed-to-write-commit-object-git-2-10-0
@@ -103,11 +103,10 @@ osx() {
   fi
 
   # -- pyenv --------------------------------------------------
-  alias brew='env PATH="${PATH//$(pyenv root)\/shims:/}" brew'
-
-  export PYENV_ROOT="$HOME/.pyenv"
-  command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-  eval "$(pyenv init -)"
+  # alias brew='env PATH="${PATH//$(pyenv root)\/shims:/}" brew'
+  # export PYENV_ROOT="$HOME/.pyenv"
+  # command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
+  # eval "$(pyenv init -)"
 
   # -- java -----------------------------------------------------
   # export JAVA_HOME="$(/usr/libexec/java_home -v 21)" # Java 21
@@ -178,11 +177,11 @@ freebsd() {
 
   # -- env vars -------------------------------------------------
   export EVENT_NOKQUEUE='1'                 # tmux kqueue error
-  export WORKON_HOME="$HOME/.virtualenvs"
   export PROJECT_HOME="$HOME/dev"
-  export VIRTUALENVWRAPPER_PYTHON='/usr/local/bin/python3'
-  export VIRTUALENVWRAPPER_VIRTUALENV='/home/skilbjo/.local/bin/virtualenv'
-  export PYTHONIOENCODING='UTF-8'
+  # export WORKON_HOME="$HOME/.virtualenvs"
+  # export VIRTUALENVWRAPPER_PYTHON='/usr/local/bin/python3'
+  # export VIRTUALENVWRAPPER_VIRTUALENV='/home/skilbjo/.local/bin/virtualenv'
+  # export PYTHONIOENCODING='UTF-8'
 
   # -- virtualenvwrapper --------------------------------------
   set +u
@@ -200,6 +199,7 @@ os_specific() {
     ('Darwin')
       if [[ $(uname -m) == 'arm64' ]]; then
         export PATH="/opt/homebrew/bin:${PATH}";
+        export PATH="/opt/homebrew/sbin:${PATH}"; # brew sbin (gnupg, unbound)
         export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
         export PUPPETEER_EXECUTABLE_PATH="$(which chromium)"
       fi;
@@ -269,4 +269,7 @@ computer_specific() {
 
 computer_specific
 set +u
-. "$HOME/.cargo/env"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/skilbjo/.lmstudio/bin"
+# End of LM Studio CLI section
