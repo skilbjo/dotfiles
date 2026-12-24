@@ -301,11 +301,17 @@ function tmux {
   ln -s $db/tmux/plugins.tmux plugins.tmux
 }
 
+function opencode {
+  mkdir -p ~/.config/opencode
+  ln -s ~/Documents/Dropbox/dotfiles/config/opencode/cli.json ~/.config/opencode/cli.json
+}
+
 remove_existing
 bash
 git
 vim
 lein
 tmux
+opencode
 
 exit

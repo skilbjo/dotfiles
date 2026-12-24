@@ -33,15 +33,22 @@ map 9           ^
 " -- tabs / splits ----------------------------------------------
 " Tab opening/closing {{{
 noremap <C-t>         :tabnew<CR>
-" nnoremap <C-w>        :tabclose!<CR>
+nnoremap <C-w>        :tabclose!<CR>
 noremap  <C-x>        :tabclose!<CR>
 " }}}
 
 " Tab navigation {{{
+" Legacy: composed chars from Terminal.app with "Use Option as Meta key" OFF
+" (– = Option+minus, ≠ = Option+=)
 nnoremap –            gT
 nnoremap ≠            gt
 inoremap –            <C-o>gT
 inoremap ≠            <C-o>gt
+" Meta mode ON: Option+= / Option+minus arrive as ESC+= / ESC+- (<M-=> / <M-->)
+nnoremap <M-=>        gt
+nnoremap <M-->        gT
+inoremap <M-=>        <C-o>gt
+inoremap <M-->        <C-o>gT
 " }}}
 
 " Vertical split and move to new window {{{

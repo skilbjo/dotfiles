@@ -22,6 +22,17 @@ bind = select-window -t :+
 bind -n — select-window -t :-
 bind -n ± select-window -t :+
 
+# -- option-key window cycling (Terminal.app) ---------------------
+# "Use Option as Meta key" OFF: ⌥⇧= / ⌥⇧- arrive as the composed chars ± / —
+# (bound above). With it ON they arrive as ESC+"+" / ESC+"_" instead:
+bind-key -n M-+ next-window
+bind-key -n M-_ previous-window
+
+# OpenCode session tabs (meta OFF): ⌥T / ⌥W arrive as † / ∑; translate to
+# alt+t / alt+w for the focused pane (bound in opencode's cli.json):
+bind-key -n † send-keys M-t
+bind-key -n ∑ send-keys M-w
+
 ## Unbinds
 unbind %
 unbind '"'

@@ -34,6 +34,78 @@ Add these keycodes to the Terminal profile:
 
     tmux save-buffer - | ssh -p 1234 localhost pbcopy
 
+## Tab navigation (Terminal.app + tmux + vim + opencode)
+
+Option-key tab/window cycling everywhere. Requires Terminal.app with
+"Use Option as Meta key" **unchecked** (Settings → Profiles → Basic → Keyboard).
+
+| Key             | Layer    | Action                        |
+| ----------------| -------- | ----------------------------- |
+| ⌥⇧= / ⌥⇧-       | tmux     | next / previous window        |
+| ⌥= / ⌥-         | vim      | next / previous tab           |
+| ⌃T / ⌃W         | vim      | new / close tab               |
+| ⌥⇥ / ⌥⇧⇥        | opencode | next / previous session tab   |
+| ⌥T / ⌥W         | opencode | new / close session tab       |
+| ⌃X then n/w/1-9 | opencode | new / close / jump to session |
+
+### How it works
+With meta off, Terminal.app sends composed characters for option-key combos:
+⌥⇧= → `±`, ⌥⇧- → `—`, ⌥= → `≠`, ⌥- → `–`, ⌥T → `†`, ⌥W → `∑`. tmux and vim
+bind those characters directly (`tmux/keybindings.tmux`, `vim/keybindings.vim`);
+tmux translates `†`/`∑` into alt+t/alt+w for OpenCode, bound in
+`config/opencode/cli.json`. (Both vim and tmux also have the meta-on forms
+bound, so the keys keep working if "Use Option as Meta key" is ever ticked.)
+
+⌥⇥ / ⌥⇧⇥, ⌥←/⌥→ word-jump, and ⇧↑/⇧↓ are handled by Terminal.app key
+mappings — once a profile has a user key map, Terminal uses it instead of its
+built-in option-key encodings, so the map must be complete. Injected once per
+machine — snippet below.
+
+### New machine
+1. `./install`
+2. Paste the Terminal.app key mapping snippet below, then quit & reopen Terminal.app
+3. Keep "Use Option as Meta key" unchecked
+
+### Terminal.app key mappings (once per machine)
+Set `PROFILE` if your default profile is not "Basic", then paste the whole block:
+
+```bash
+PROFILE="Basic"
+BACKUP="/tmp/com.apple.Terminal.backup.plist"
+
+defaults export com.apple.Terminal "$BACKUP"
+python3 - "$BACKUP" "$PROFILE" <<'EOF'
+import plistlib, sys
+path, profile = sys.argv[1], sys.argv[2]
+with open(path, "rb") as f:
+    p = plistlib.load(f)
+basic = p["Window Settings"][profile]
+km = dict(basic.get("keyMapBoundKeys", {}))
+km["~0009"] = "\x1b\t"     # Option+Tab      -> ESC TAB   (alt+tab, opencode next tab)
+km["~F702"] = "\x1bb"      # Option+Left     -> ESC b     (backward-word)
+km["~F703"] = "\x1bf"      # Option+Right    -> ESC f     (forward-word)
+km["$F700"] = "\x1b[1;2A"  # Shift+Up        -> \033[1;2A (vim visual select)
+km["$F701"] = "\x1b[1;2B"  # Shift+Down      -> \033[1;2B (vim visual select)
+km["~007F"] = "\x1b\x7f"   # Option+Backspace-> ESC DEL   (backward-kill-word)
+basic["keyMapBoundKeys"] = km
+with open(path, "wb") as f:
+    plistlib.dump(p, f, fmt=plistlib.FMT_BINARY)   # binary plists allow control chars
+print("injected:", {k: v.encode("unicode_escape").decode() for k, v in km.items()})
+EOF
+defaults import com.apple.Terminal "$BACKUP"
+```
+
+Verify: `cat -v`, press ⌥⇥, expect `^[` then `^I`.
+
+### Screenshots to take
+- Terminal → Settings → Profiles → Basic → Keyboard, "Use Option as Meta key" unchecked:
+
+  <img src="./macOS-tools/terminal-keyboard-meta-off.png" alt="Use Option as Meta Key unchecked">
+
+- `cat -v` after running the keymap script: ⌥⇥ shows `^[` then `^I`:
+
+  <img src="./macOS-tools/option-tab-catv.png" alt="cat -v verifying Option+Tab">
+
 ## Linked programs
 - [vim](https://github.com/vim/vim)
 - [tmux](https://github.com/tmux/tmux)
