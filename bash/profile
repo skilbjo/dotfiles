@@ -88,6 +88,7 @@ osx() {
   set +u
   source_if_exists "$(brew --prefix)/bin/virtualenvwrapper.sh"
   source_if_exists "$(brew --prefix nvm)/nvm.sh"
+  source_if_exists "${NVM_DIR}/nvm.sh" # oracle box / linux
   # source_if_exists "$(brew --prefix)/opt/nvm/nvm.sh"
   source_if_exists "$(brew --prefix)/opt/nvm/etc/bash_completion.d/nvm"
   set -u

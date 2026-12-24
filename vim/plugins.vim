@@ -8,6 +8,7 @@ set runtimepath+=~/.vim/bundle/neobundle.vim/
 call neobundle#begin(expand('~/.vim/bundle'))
 NeoBundleFetch 'Shougo/neobundle.vim'
 NeoBundle 'Shougo/vimshell', { 'rev' : '3787e5' }
+NeoBundle 'neoclide/coc.nvim', { 'branch' : 'release' }
 
 " Add or remove your Bundles here:
 "" Themes
