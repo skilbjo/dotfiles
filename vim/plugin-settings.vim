@@ -142,6 +142,7 @@ nmap <leader>R cqp(require 'clojure.tools.namespace.repl) (clojure.tools.namespa
 " -- Typescript {{{
 " -- vim-prettier {{{
 " }}}
+autocmd BufWritePre *.ts,*.tsx,*.js,*.jsx :silent call CocAction('runCommand', 'eslint.executeAutofix')
 
 " -- neoclide-coc {{{
 nmap <silent> gd <Plug>(coc-definition)

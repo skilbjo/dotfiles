@@ -76,3 +76,5 @@ bin/consul-seed
 
 # -- node / typescript / cdk ------------------------------------
 cdk.out
+
+**/.claude/settings.local.json
