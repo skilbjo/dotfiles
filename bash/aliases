@@ -24,8 +24,17 @@ alias max='du -ma | sort -nr | head -n 20'
 alias jqq='python3 -c "import json, ast; print(json.dumps(ast.literal_eval(input()), indent=2))"'
 alias s='source venv/bin/activate'
 alias coffee='caffeinate -u -t $((6 * 60 * 60))'
-alias claude='claude --chrome --dangerously-skip-permissions'
 alias vpn='"/Library/Application Support/Netskope/STAgent/nsdiag" --pin'
+alias ol='open http://localhost:3000'
+alias gemini='gemini --yolo'
+alias codex='codex --yolo'
+alias claude='claude --chrome --permission-mode bypassPermissions'
+alias opencode='opencode --auto'
+alias oc='opencode --auto'
+alias gitpull='for d in */; do (cd "$d" && git pull); done'
+alias chrome="vim /Users/skilbjo/Library/Application\ Support/Google/Chrome/Local\ State"
+
+alias gssh='gcloud compute ssh --ssh-key-file=~/.ssh/id_ed25519'
 
 # -- Shortcuts --------------------------------------------------
 alias x='exit'
@@ -87,8 +96,7 @@ alias aws.s='~/bin/aws --profile stedi --region us-east-1'
 alias 'sbcl'='rlwrap sbcl'
 
 # -- work --------------- ---------------------------------------
-#alias aws-mfa='/Users/skilbjo/.virtualenvs/stedi/bin/aws-mfa'
-#alias awscurl='/Users/skilbjo/.virtualenvs/stedi/bin/awscurl'
+alias colima.start='colima start --cpu 8 --memory 16 --vz-rosetta --disk 500 --dns 8.8.8.8 --kubernetes'
 alias awslogin='aws sso login --profile shared'
 
 alias 'tsfiles'="function _(){/usr/bin/find . -type f ! -path '*/node_modules/*' ! -path '*/target/*' ! -path '*/cdk.out/*' -name '*.ts'};_"

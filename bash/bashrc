@@ -97,6 +97,7 @@ _aws() {
 computer_specific() {
   case "$(whoami)" in
     johnskilbeck ) work ;;
+    john.skilbeck ) work ;;
     skilbjo )      skilbjo ;;
     root)          root ;;
     ec2-user)      _aws;;
@@ -104,8 +105,16 @@ computer_specific() {
 }
 
 computer_specific
-. "$HOME/.cargo/env"
+# . "$HOME/.cargo/env"
 
-export PYENV_ROOT="$HOME/.pyenv"
-command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
+# export PYENV_ROOT="$HOME/.pyenv"
+# command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
+# eval "$(pyenv init -)"
+
+# browse
+export PATH='/Users/skilbjo/.local/bin':"$PATH"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/skilbjo/.lmstudio/bin"
+# End of LM Studio CLI section
+

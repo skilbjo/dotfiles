@@ -33,15 +33,22 @@ map 9           ^
 " -- tabs / splits ----------------------------------------------
 " Tab opening/closing {{{
 noremap <C-t>         :tabnew<CR>
-" nnoremap <C-w>        :tabclose!<CR>
+nnoremap <C-w>        :tabclose!<CR>
 noremap  <C-x>        :tabclose!<CR>
 " }}}
 
 " Tab navigation {{{
+" Legacy: composed chars from Terminal.app with "Use Option as Meta key" OFF
+" (– = Option+minus, ≠ = Option+=)
 nnoremap –            gT
 nnoremap ≠            gt
 inoremap –            <C-o>gT
 inoremap ≠            <C-o>gt
+" Meta mode ON: Option+= / Option+minus arrive as ESC+= / ESC+- (<M-=> / <M-->)
+nnoremap <M-=>        gt
+nnoremap <M-->        gT
+inoremap <M-=>        <C-o>gt
+inoremap <M-->        <C-o>gT
 " }}}
 
 " Vertical split and move to new window {{{
@@ -150,10 +157,14 @@ vnoremap <C-x>        <C-C>:exit<CR>
 inoremap <C-x>        <C-o>:exit<CR>
 " }}}
 
-" Control+G shows filepath {{{
-noremap  <C-g>        :echo expand('%:p')<CR>
-vnoremap <C-g>        <Esc>:echo expand('%:p')<CR>
-inoremap <C-g>        <Esc>:echo expand('%:p')<CR>
+" Control+G shows filepath (use C-f because C-g is gemini) {{{
+" noremap  <C-g>        :echo expand('%:p')<CR>
+" vnoremap <C-g>        <Esc>:echo expand('%:p')<CR>
+" inoremap <C-g>        <Esc>:echo expand('%:p')<CR>
+" Control+F shows filepath {{{
+noremap  <C-f>        :echo expand('%:p')<CR>
+vnoremap <C-f>        <Esc>:echo expand('%:p')<CR>
+inoremap <C-f>        <Esc>:echo expand('%:p')<CR>
 " }}}
 
 " -- command-mode mappings ------------------------------------

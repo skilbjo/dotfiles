@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "one-dark"
+  },
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "hide"
+  },
+  "keybinds": {
+    "session.tab.next": "ctrl+tab,alt+down,alt+tab",
+    "session.tab.previous": "ctrl+shift+tab,alt+up,alt+shift+tab,shift+tab",
+    "session.new": "<leader>n,alt+t",
+    "session.tab.close": "<leader>w,alt+w",
+    "agent.cycle": "none"
+  },
+  "animations": true
+}
